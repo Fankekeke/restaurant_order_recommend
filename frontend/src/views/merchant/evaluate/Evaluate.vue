@@ -194,17 +194,6 @@ export default {
           </a-popover>
         }
       }, {
-        title: '所属商家',
-        ellipsis: true,
-        dataIndex: 'merchantName',
-        customRender: (text, row, index) => {
-          if (text !== null) {
-            return text
-          } else {
-            return '- -'
-          }
-        }
-      }, {
         title: '获得积分',
         ellipsis: true,
         dataIndex: 'integral',

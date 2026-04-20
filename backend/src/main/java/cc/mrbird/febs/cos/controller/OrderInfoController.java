@@ -163,6 +163,17 @@ public class OrderInfoController {
     }
 
     /**
+     * 修改订单信息
+     *
+     * @param orderInfo 订单信息
+     * @return 结果
+     */
+    @PutMapping("/editOrder")
+    public R editOrder(OrderInfo orderInfo) throws FebsException {
+        return R.ok(orderInfoService.updateById(orderInfo));
+    }
+
+    /**
      * 订单支付
      *
      * @param orderCode 订单编号

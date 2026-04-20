@@ -167,6 +167,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
      * @return 结果
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public boolean audit(String orderCode, String status) {
         OrderInfo order = this.getOne(Wrappers.<OrderInfo>lambdaQuery().eq(OrderInfo::getCode, orderCode));
 
@@ -181,6 +182,9 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
             String emailContent = templateEngine.process("registerEmail", context);
             mailService.sendHtmlMail(userInfo.getMail(), DateUtil.formatDate(new Date()) + "订单完成", emailContent);
         }
+        SeatInfo seatInfo = seatInfoService.getById(order.getSeatId());
+        seatInfo.setStatus("空闲");
+        seatInfoService.updateById(seatInfo);
         return this.update(Wrappers.<OrderInfo>lambdaUpdate().set(OrderInfo::getStatus, status).eq(OrderInfo::getCode, orderCode));
     }
 
