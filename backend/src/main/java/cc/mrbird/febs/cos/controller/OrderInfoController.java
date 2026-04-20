@@ -47,6 +47,7 @@ public class OrderInfoController {
      *
      * @return 营业额
      */
+    @GetMapping("/queryTurnaroundTime")
     public R queryTurnaroundTime() {
         return R.ok(orderInfoService.queryTurnaroundTime());
     }
